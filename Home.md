@@ -2,6 +2,7 @@
 
 It provides several sub-commands to work with the git repositories and [git] or [gerrit] servers. Currently it supports following sub-commands:
 
+- `batch` for sub-command batch execution with a XML config file
 - `git-b` for git bare repositories created with the command `git clone --bare`
 - `git-p` for git repositories
 - `repo` for the [git-repo] project
