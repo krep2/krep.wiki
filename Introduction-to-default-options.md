@@ -1,4 +1,5 @@
-Run the command with a `help` option, the output looks like below, which are effective to all sub-commands:
+Run the command with a `help` option (to get the latest options), the output looks like
+below, which are effective to all sub-commands:
 
 ```bash
 $ krep --help
