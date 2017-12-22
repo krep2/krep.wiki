@@ -1,10 +1,10 @@
-`krep` is the tool to import git repositories or source code into the [git] or [gerrit] server easily.
+`krep` is the tool to import git repositories or source code into the [git] or [gerrit] servers easily.
 
-With the contributions from the upstream branches, it provides several sub-commands to work with the git repositories and [git] or [gerrit] servers. Currently it supports following sub-commands:
+With the contributions from the upstream branches, it provides several sub-commands to work with the [git] repositories and [git] or [gerrit] servers. Currently it supports following sub-commands:
 
-- `batch` for sub-command batch execution with a config file in git-style or XML format
+- `batch` for sub-command batch execution with a config file in git-config or XML format
 - `git-b` for git bare repositories created with the command `git clone --bare`
-- `git-p` for git repositories
+- `git-p` for git repositories with the command `git clone`
 - `pki` for source code package immigration
 - `repo` for the [git-repo] project
 - `repo-mirror` for the [git-repo] project created with the command `repo init --mirror`
