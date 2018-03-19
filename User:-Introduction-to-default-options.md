@@ -9,12 +9,16 @@ Execute the specified sub-commands, which can be listed with the command
 "krep help"
 
 Options:
+  --version             show program's version number and exit
   -h, --help            show this help message and exit
 
   Global file options:
     -w WORKING_DIR, --working-dir=WORKING_DIR
                         Set the working directory, or current directory would
-                        be used. default: CURRENT DIRECTORY
+                        be used. default: $PWD
+    --relative-dir=RELATIVE_DIR
+                        Set the relative directory following working_dir if
+                        specified
 
   Global debugging options:
     -T, --tryrun        try running the command without actual changes to the
@@ -24,8 +28,9 @@ Options:
   Global other options:
     --force             force to execute the operations
     --inject-option=INJECT_OPTION
-                        inject implicit sub-command options
+                        extra options passed to running sub-command with the
+                        format group:option[=value]
 ```
 
-Three global options are now integrated for general debugging and running purposes,
-which need the newly implemented sub-command to handle.
+Once sub-comand is invoked with the option `--help`, the output will mix up the global
+options and the one provided or enabled by the sub-command.
