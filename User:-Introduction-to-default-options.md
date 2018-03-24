@@ -1,7 +1,7 @@
 Run the command with a `help` option (to get the latest options), the output looks like
 below, which are effective to all sub-commands:
 
-``bash
+```bash
 $ krep --help
 Usage: krep [OPTIONS] subcmd ...
 
@@ -42,16 +42,16 @@ or XML one:
 `/etc/default/krepconfig` can be treated as the global variables, for example, to contain
 the job number, which depends on the CPU core number.
 
-``bash
+```bash
 job = 8
-``
+```
 
 `~/.krepconfig` can be used as the customized one handled by each user for the daily work.
 In the case, remote server can be included:
 
-``bash
+```bash
 remote = user@remote_server
-``
+```
 
 ### Injected options
 
@@ -60,9 +60,9 @@ sub-command could have quite different options. What's more, `injection-option` 
 announced to be supported by some sub-command like `batch`, and the options would be
 injected to other sub-command as normal options.
 
-``bash
+```bash
 $ krep batch --inject-option "offsite" --inject "job=4"
-``
+```
 
 ### Extra options
 
@@ -72,7 +72,7 @@ of options. An alternative is to provide a specific option to bypass sub-command
 
 `extra-option` is the one to support the function. `krep git-p --help` shows the output:
 
-``
+```base
 Usage: krep git-p [options] ...
 
 ...
@@ -97,7 +97,7 @@ Options:
                           gerrit-cp:owner           owner(s) of the project
                           gerrit-cp:parent          parent project
 ...
-``
+```
 
 Because `git-p` supports to access `gerrit` server and `create-project` is the public
 command for sub-command to create gerrit project (git repository), the extra options
