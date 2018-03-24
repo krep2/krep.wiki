@@ -114,10 +114,10 @@ Several options are mentioned. User will handle several options from different s
 How will the program run if options are provided more than once? The priority should be
 defined for the source. The priority is defined with the order below:
 
-. Command line
-. Injected options
-. ~/.krepconfig
-. /etc/default/krepconfig
+1. Command line
+1. Injected options
+1. ~/.krepconfig
+1. /etc/default/krepconfig
 
 The options provided by the source with lower priority will be overwritten by the higher
 one. It means user configuration file `~/.krepconfig` will replace the ones in
