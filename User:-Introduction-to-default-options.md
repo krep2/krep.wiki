@@ -13,24 +13,115 @@ Options:
   -h, --help            show this help message and exit
 
   Global file options:
-    -w WORKING_DIR, --working-dir=WORKING_DIR
-                        Set the working directory, or current directory would
-                        be used. default: $PWD
-    --relative-dir=RELATIVE_DIR
-                        Set the relative directory following working_dir if
-                        specified
+    -w DIR, --working-dir=DIR
+                        Set the working directory. default: /home/experi/krep
 
   Global debugging options:
-    -T, --tryrun        try running the command without actual changes to the
+    -T, --dryrun        try running the command without actual changes to the
                         local repository and the remote server
-    -v, --verbose       set repeatedly to output debug info
+    -v, --verbose       set repeatedly to output debugging info
 
   Global other options:
     --force             force to execute the operations
     --inject-option=INJECT_OPTION
                         extra options passed to running sub-command with the
-                        format group:option[=value]
+                        format group:[--]option[=value]
 ```
 
 Once sub-comand is invoked with the option `--help`, the output will mix up the global
 options and the one provided or enabled by the sub-command.
+
+### Configuration files
+
+User can configure to preset the options in two configuration files in [git-config format]
+or XML one:
+
+- /etc/default/krepconfig
+- ~/.krepconfig
+
+`/etc/default/krepconfig` can be treated as the global variables, for example, to contain
+the job number, which depends on the CPU core number.
+
+``bash
+job = 8
+``
+
+`~/.krepconfig` can be used as the customized one handled by each user for the daily work.
+In the case, remote server can be included:
+
+``bash
+remote = user@remote_server
+``
+
+### Injected options
+
+As `krep` implements to load options dynamically from the imported Python classes, each
+sub-command could have quite different options. What's more, `injection-option` could be
+announced to be supported by some sub-command like `batch`, and the options would be
+injected to other sub-command as normal options.
+
+``bash
+$ krep batch --inject-option "offsite" --inject "job=4"
+``
+
+### Extra options
+
+Sub-command might invoke external executable, which supports its own options. It's hard
+to map all executable options as the sub-command options if the executable provides lots
+of options. An alternative is to provide a specific option to bypass sub-command options.
+
+`extra-option` is the one to support the function. `krep git-p --help` shows the output:
+
+``
+Usage: krep git-p [options] ...
+
+...
+
+Options:
+  --version             show program's version number and exit
+  -h, --help            show this help message and exit
+
+...
+
+  Global other options:
+    --force             force to execute the operations
+    --offsite           not to fetch from the network and work offline
+    --extra-option=EXTRA_OPTION
+                        extra options in internal group with prefix. The
+                        format is like "inject-option":
+
+                        Gerrit options for create-project:
+                          gerrit-cp:branch          initial branch name
+                          gerrit-cp:empty-commit    to create initial empty commit
+                          gerrit-cp:description     description of project
+                          gerrit-cp:owner           owner(s) of the project
+                          gerrit-cp:parent          parent project
+...
+``
+
+Because `git-p` supports to access `gerrit` server and `create-project` is the public
+command for sub-command to create gerrit project (git repository), the extra options
+of `gerrit-cp` series are implemented to provide the options to `gerrit`.
+
+### Option priority
+
+Several options are mentioned. User will handle several options from different source:
+
+- Two configuration files
+- Injection options
+- options from command line
+
+How will the program run if options are provided more than once? The priority should be
+defined for the source. The priority is defined with the order below:
+
+# Command line
+# Injected options
+# ~/.krepconfig
+# /etc/default/krepconfig
+
+The options provided by the source with lower priority will be overwritten by the higher
+one. It means user configuration file `~/.krepconfig` will replace the ones in
+`/etc/default/krepconfig`, and the options from the command line will overwrite the ones
+in the configuration file.
+
+[git-config format]: https://git-scm.com/docs/git-config/2.16.0#_configuration_file
