@@ -31,6 +31,34 @@ Options:
 Once sub-comand is invoked with the option `--help`, the output will mix up the global
 options and the one provided or enabled by the sub-command.
 
+### Working directory
+
+Option `working-dir` indicates the directory to run the program. By default it's current
+directory.
+
+An suppressed option `relative-dir` can be used in configuration files to conjunct with
+`working-dir` to build up the final working directory, which can be used with the
+sub-command to wrap other sub-commands.
+
+### Debugging
+
+`krep` provides general debugging method with *verbose* prints and *dry-run* for options.
+
+Option `verbose` is increased to raise the debugging level. The default is only to
+output the error. More `verbose` options are used, more prints can be seem (Maximum level
+is four to reach the highest level).
+
+```base
+$ krep -vvvvv --verbose --verbose
+```
+
+And the default verbose can be defined with the environmental variable `KREP_VERBOSE`.
+With it, the startup of the program can also be debugged even before the options from
+the command line are handled.
+
+Opton `dry-run` tries to process the sub-command but won't execute the command actually.
+It can be used to demonstrate the uncertain execution.
+
 ### Configuration files
 
 User can configure to preset the options in two configuration files in [git-config format]
