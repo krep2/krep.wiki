@@ -56,12 +56,20 @@ remote = user@remote_server
 ### Injected options
 
 As `krep` implements to load options dynamically from the imported Python classes, each
-sub-command could have quite different options. What's more, `injection-option` could be
-announced to be supported by some sub-command like `batch`, and the options would be
-injected to other sub-command as normal options.
+sub-command could have quite different options. If a sub-command like `batch` wrapped
+other sub-commands, it's not possible to expose all of their options. `injection-option`
+is the option supported by such sub-commands to accept the options and pass the option
+values to the wrapped sub-command like the normal one.
 
 ```bash
-$ krep batch --inject-option "offsite" --inject "job=4"
+$ krep batch --inject-option "offsite" --inject-option "job=4"
+```
+
+What's more, the injection option can be categorized with the sub-command name. If the
+option has the name, it'll be effective to the sub-command only, for example:
+
+```base
+$ krep batch --inject-option "git-p:offsite" --inject-option "repo:job=4"
 ```
 
 ### Extra options
