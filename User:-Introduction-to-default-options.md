@@ -56,7 +56,7 @@ And the default verbose can be defined with the environmental variable `KREP_VER
 With it, the startup of the program can also be debugged even before the options from
 the command line are handled.
 
-Opton `dry-run` tries to process the sub-command but won't execute the command actually.
+Option `dry-run` tries to process the sub-command but won't execute the command actually.
 It can be used to demonstrate the uncertain execution.
 
 ### Configuration files
@@ -147,8 +147,8 @@ Several options are mentioned. User will handle several options from different s
 - Injection options
 - options from command line
 
-How will the program run if options are provided more than once? The priority should be
-defined for the source. The priority is defined with the order below:
+How will the program run if options are provided more than once and the options aren't
+set to `append`? The priority should be defined for the purpose, which has the order below:
 
 1. Command line
 1. Injected options
@@ -156,8 +156,8 @@ defined for the source. The priority is defined with the order below:
 1. /etc/default/krepconfig
 
 The options provided by the source with lower priority will be overwritten by the higher
-one. It means user configuration file `~/.krepconfig` will replace the ones in
-`/etc/default/krepconfig`, and the options from the command line will overwrite the ones
-in the configuration file.
+one. It means the options in user configuration file `~/.krepconfig` will replace the ones
+in `/etc/default/krepconfig`. And the options from the command line will overwrite the ones
+in the configuration files.
 
 [git-config format]: https://git-scm.com/docs/git-config/2.16.0#_configuration_file
