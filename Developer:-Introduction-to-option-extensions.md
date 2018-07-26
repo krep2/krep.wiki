@@ -7,7 +7,7 @@ and `argparse`. it can almost handle all options except that was supported by
 - Injection options from the options of `batch` sub-command
 
 The priority of options from configuration files, command line, and the injection
-options can refer to [Developer: Introduction to option extensions].
+options can refer to [User: Introduction to option extensions].
 
 Some demonstrations could be: 
 
@@ -94,4 +94,4 @@ Generally, there's no opposite option defined explicitly. `krep` will construct
 the oppsite options when an option from the command-line starts with `no` or `not`
 after a successful checkup of the supported options.
 
-[Developer: Introduction to option extensions]: https://github.com/cadappl/krep/wiki/Developer:-Introduction-to-option-extensions
+[User: Introduction to option extensions]: https://github.com/cadappl/krep/wiki/User:-Introduction-to-default-options
