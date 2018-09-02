@@ -47,5 +47,7 @@ $ ssh -p 29418 gerrit create-project ... \
     ...
 ```
 
+*NOTE:* existent option `--description` has been substituted by
+`gerrit-cp:description` and will be removed later.
 
 [gerrit]: https://www.gerritcodereview.com
