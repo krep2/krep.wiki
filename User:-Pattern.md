@@ -34,15 +34,16 @@ p:git-repo@~aosp~~
 p:LineageOS/.+@=LineageOS/android=android=,=android/device=device=
 ```
 
-Here, `p` ahead of ":" of each line is defined like `project` by the
-sub-command `git-p` and `repo` for project match and repository name
-replacement. It's named as the *category*. sub-commands would define its
+Here, `p` ahead of `:` of each line is defined as the *category*. Generally, the
+category `project` here is used by the sub-command `git-p` and `repo` for project
+name match and repository name replacement. The sub-commands would define their
 own categories and handle only the matched patterns.
 
-The name could be used in the process to narrow the matched projects - It can
-be set to match exactly project names. For exmaple `p:git-repo@~aosp~~` will
-match the project with the name *containing* `git-repo`. And
-`p:^git-repo$@~aosp~~` will match the project with the name *is* `git-repo`.
+The part after `:` is the `name`, which could be used in the process to narrow
+the matched projects - It can be set to match exactly project names. For exmaple
+`p:git-repo@~aosp~~` will match the project with the name *containing* `git-repo`.
+And `p:^git-repo$@~aosp~~` will match the project with the name *is* `git-repo`.
+If it's dismissed, it means to try matching for all projects generally.
 
 The replacement rule define how to replace a matched string. The difference is
 how and when to stop processing rules. Thus, two delimiters are defined. With
@@ -60,9 +61,9 @@ leading with `LineageOS/android_vendor_qcom_opensource_` will be reanmed.
  value="=LineageOS/android_=platform/=,=_=/=,=/qcom/opensource/=/qcom-opensource/=,~cryptfs/hw~cryptfs_hw~" />
 ```
 
-It's tricky to use both continuuous replacement and non-continuuous replace. Generally
-it's effective to convert all the gits like `LineageOS/android_vendor_qcom_opensource_`
-to `platform/vendor/qcom-opensource/` except the one
-`LineageOS/android_vendor_qcom_opensource_cryptfs_hw` to
-`platform/vendor/qcom-opensource/cryptfs_hw`, which has an extra underscore no to be
-changed.
+Here it's tricky to use both continuuous replacement and non-continuuous
+replacement. Normally it's effective to convert all the gits like
+`LineageOS/android_vendor_qcom_opensource_` to `platform/vendor/qcom-opensource/`
+except the one `LineageOS/android_vendor_qcom_opensource_cryptfs_hw` to
+`platform/vendor/qcom-opensource/cryptfs_hw`, which has an extra underscore no to
+be changed.
