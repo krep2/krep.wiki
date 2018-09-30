@@ -1,6 +1,7 @@
 krep accomplishes the function to import [git-repo] projects into the target
-[gerrit] server with configurable options and parameters. With version 0.2, its
-help prints:
+[gerrit] server with configurable options and parameters. With
+[version 0.2](https://github.com/cadappl/krep/releases/tag/KREP-0.2), its help
+prints:
 
 ```bash
 $ krep repo --help
@@ -123,20 +124,18 @@ Options:
 
 Here the discussion starts following how to immigrate a [git-repo] project.
 
-### git-repo project investigation
+## Investigation of git-repo projects
 
 Before the immigration, it's good to check the project. `krep repo` supports to
 initialize a [git-repo] project and synchronize the project code. But it's
 better to initialize the project without the tool to make the job easier.
 
-After a successful setup of [git-repo] project, it's safe to confirm the mapping
-of git repositories is expected in the target server, and it can be relocated in
-the server. What's more, during the synchronization of the [git-repo] project,
-once one project added, a re-check is required to know what new projects is
-added.
-
-`--dump-projects` and `--print-new-projects` are the two options to investigate
-the [git-repo] projects.
+*NOTE: It depends on SCM policies to setup the proprietary git repositories.
+Generally, it's to follow Google to create AOSP projects referring to
+[aosp.xml] and adjust the repository locations back to AOSP for other 3rd party
+projects referring to [lineage.xml]. Certainly, there'll be no problem to trust
+the upstream, for example, CAF project if no branch conflicts need to be
+considered*
 
 Before the options are introduced, it's better to read how `krep` works on [git]
 server with [User: Sub-command: krep git-p]. The remote `head`s and `tag`s can
@@ -144,10 +143,59 @@ be renamed with patterns, prefixes. Actual example can refer to the project for
 `krep batch` with XML configuration files:
 https://github.com/cadappl/krep_batch_xml.
 
+After a successful setup of [git-repo] project or [git-repo] mirror project,
+it's safe to confirm the mapping of git repositories is expected in the target
+server as `krep` support to relocated the git repositories in the server. What's
+more, during the synchronization of the [git-repo] project, once one project
+added, a re-check is required to know what new projects is added.
+
+`--dump-projects` and `--print-new-projects` are the two options to investigate
+the [git-repo] projects.
+
 Here, [LineageOS] is good as the sample to show how the project name is
-adjusted. As quite a lot pattern rules are needed, a modified manifest XML will
-be used instead of the full mirror manifest file.
+adjusted with the limitation of github project nomination. As quite a lot
+pattern rules are needed, a modified manifest XML will be used instead of the
+full mirror manifest file.
+
+## Creation of git repositories
+
+Normally, it'll be convenient to work with a mirror manifest project for the
+[git-repo] projects during git-repo immigration, which contains all repositories
+of the projects or oganization.
+
+On other hand, perhaps not all git repositories are required for the working
+projects to import. a process to filtrate the git repositories need be done
+before actual immigration and the rules need be written in an XML file.
+
+*NOTE: Shortly, all repoistories in AOSP mirror could be treated as needed. And
+other projects should be investigated again and again.*
+
+With a truested project, it's simple to accept the new changes. Option
+`--repo-create` is the appropriate one when constructing the command line.
+
+```bash
+$ krep repo-mirror \
+    --repo-create \
+    --extra-option "gerrit-cp:empty-commit" \
+    --remote git://some-git-server \
+    --manifest-url git://android.googlesource.com/platform/manifest \
+    --all \
+    --head-refs aosp
+```
+
+*NOTE: The only difference of sub-commands `repo` and `repo-mirror` is if the
+working [git-repo] project is a mirror one or not. Except to import from a
+immediate project, it's better to use [git-repo] mirror project for continuous
+integration.*
+
+During the development, new repositories will be added. the immigration need to
+re-investigate whether the new repositories are required by the project. It
+should be careful for such project with the option `repo-creation` after the
+confirmation of option `--print-new-projects`.
 
 [gerrit]: https://www.gerritcodereview.com
 [git-repo]: https://gerrit.googlesource.com/git-repo
 [LineageOS]: https://www.lineageos.org/
+[CAF]: https://www.codeaurora.org/
+[aosp.xml]: https://github.com/cadappl/krep_batch_xml/blob/master/repos/aosp.xml
+[lineage.xml]: https://github.com/cadappl/krep_batch_xml/blob/master/repos/lineage.xml
