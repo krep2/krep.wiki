@@ -47,6 +47,10 @@ $ ssh -p 29418 gerrit create-project ... \
     ...
 ```
 
+*NOTE:* It's a good manner to create the empty commit with the option
+`gerrit-cp:empty-commit` for other branch to be created from the first initial
+commit without any modification.
+
 *NOTE:* existent option `--description` has been substituted by
 `gerrit-cp:description` and will be removed later.
 
