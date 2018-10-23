@@ -43,11 +43,11 @@ And all sub-commands within branch `krep` are:
   XML format
 - `git-b` for git bare repositories created with the command `git clone --bare`
 - `git-p` for git repositories with the command `git clone`
+  - [Sub command: git-p](https://github.com/cadappl/krep/wiki/User:-Sub-command:-git-p)
 - `pki` for source code package immigration
 - `repo` for the [git-repo] project
+- `repo-mirror` for the [git-repo] project created with the command `repo init --mirror`
   - [Sub command: krep repo](https://github.com/cadappl/krep/wiki/User:-Sub-command:-krep-repo)
-- `repo-mirror` for the [git-repo] project created with the command `repo init
-  --mirror`
 
 For developers, there're wiki pages to dig more into the code and designs. The
 page name has the prefix like `Developer`.
