@@ -36,7 +36,7 @@ Other support features are listed:
 
 - Git
   - [Introduce to git options](https://github.com/cadappl/krep/wiki/User:-Introduce-to-git-options)
-  - [Introduct to git extra options](https://github.com/cadappl/krep/wiki/Introduct-to-git-extra-options)
+  - [Introduct to git extra options](https://github.com/cadappl/krep/wiki/User:-Introduct-to-git-extra-options)
 - Gerrit
   - [Introduce to gerrit options](https://github.com/cadappl/krep/wiki/User:-Introduce-to-gerrit-options)
 
