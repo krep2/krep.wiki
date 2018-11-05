@@ -104,11 +104,12 @@ $ krep batch --inject-option "git-p:offsite" --inject-option "repo:job=4"
 
 Sub-command might invoke external executable, which supports its own options. It's hard
 to map all executable options as the sub-command options if the executable provides lots
-of options. An alternative is to provide a specific option to bypass sub-command options.
+of options. An alternative is to provide a specific option to bypass these sub-command
+options.
 
 `extra-option` is the one to support the function. `krep git-p --help` shows the output:
 
-```base
+```bash
 Usage: krep git-p [options] ...
 
 ...
@@ -135,9 +136,12 @@ Options:
 ...
 ```
 
-Because `git-p` supports to access `gerrit` server and `create-project` is the public
-command for sub-command to create gerrit project (git repository), the extra options
+Because `git-p` supports to access `gerrit` server, which supports `create-project` as
+the public sub-command to create gerrit project (git repository), the extra options
 of `gerrit-cp` series are implemented to provide the options to `gerrit`.
+
+What's more, the series of extra options for `git` have been implemented to avoid a mass
+of codes to update for an option - It's an alternative to simplify the code.
 
 ### Option priority
 
