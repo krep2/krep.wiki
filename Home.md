@@ -25,6 +25,8 @@ It also provides the main features:
 - logging
 - option
   - [Introduction to default options](https://github.com/cadappl/krep/wiki/User:-Introduction-to-default-options)
+    - [Injection options](https://github.com/cadappl/krep/wiki/User:-Introduction-to-default-options#injected-options)
+    - [Extra options](https://github.com/cadappl/krep/wiki/User:-Introduction-to-default-options#extra-options)
   - [Introduce to git options](https://github.com/cadappl/krep/wiki/User:-Introduce-to-git-options)
   - [Introduce to gerrit options](https://github.com/cadappl/krep/wiki/User:-Introduce-to-gerrit-options)
 - pattern
@@ -34,6 +36,7 @@ Other support features are listed:
 
 - Git
   - [Introduce to git options](https://github.com/cadappl/krep/wiki/User:-Introduce-to-git-options)
+  - [Introduct to git extra options](https://github.com/cadappl/krep/wiki/Introduct-to-git-extra-options)
 - Gerrit
   - [Introduce to gerrit options](https://github.com/cadappl/krep/wiki/User:-Introduce-to-gerrit-options)
 
