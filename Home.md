@@ -56,7 +56,7 @@ For developers, there're wiki pages to dig more into the code and designs. The
 page name has the prefix like `Developer`.
 
 - [Developer: Introduction to option extensions](https://github.com/cadappl/krep/wiki/Developer:-Introduction-to-option-extensions)
-
+- [Developer: Introduce to krep XML format](https://github.com/cadappl/krep/wiki/Developer:-Introduce-to-krep-XML-format)
 
 [git]: http://www.git-scm.org
 [git-repo]: https://code.google.com/p/git-repo
