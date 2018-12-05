@@ -20,18 +20,18 @@ parse the elements for `krep` options.
 supports to parse `krep` patterns, which can be used in many functions and
 expanded easily for plug-ins.
 
-(lineage.xml)[https://github.com/cadappl/krep_batch_xml/blob/master/repos/lineage.xml]
+[lineage.xml](https://github.com/cadappl/krep_batch_xml/blob/master/repos/lineage.xml)
 contains the usage how to present the XML. It can support the elements like
 `patterns`, `exclude-patterns`, `replace-patterns` or `rp-patterns`. And its
 children can support `pattern`, `exclude-pattern` and `replace-pattern`. More
 details about `pattern` can refer to wiki of
-(pattern)[https://github.com/cadappl/krep/wiki/User:-Pattern].
+[pattern](https://github.com/cadappl/krep/wiki/User:-Pattern).
 
 For other plug-ins, `KrepXmlConfigFile` can be used as the parent class to
 implement its own XmlConfigFile parser.
-(BatchXmlConfigFile)[https://github.com/cadappl/krep/blob/krep/krep_subcmds/batch_subcmd.py]
+[BatchXmlConfigFile](https://github.com/cadappl/krep/blob/krep/krep_subcmds/batch_subcmd.py)
 in `batch_subcmd.py` is the one to more functions like `project`, `hook`, and
 `include`. And
-(RepoImportXmlConfigFile)[https://github.com/cadappl/krep/blob/krep/krep_subcmds/repo_import_subcmd.py]
+[RepoImportXmlConfigFile](https://github.com/cadappl/krep/blob/krep/krep_subcmds/repo_import_subcmd.py)
 in `repo_import_subcmd.py` is another example to demonstrate how to use the
 class to implement its own XML configuration format.
