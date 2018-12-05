@@ -128,15 +128,27 @@ Options:
 Linux git repository could be the best example to import. The strict policy for
 the new immigrated repository in `git://some-git-server` could be:
 
-- Name `kernel` instead of linux
+- Name `kernel` instead of linux to demostrate the rename
 - Add `official` as the prefix of heads not to use default `master` branch
-- Keep the name of tags
+- Keep the name of tags without rename
+- Push both git heads and tags to the server
 
 Then the command line could be:
 
 ```bash
 $ krep git-p -n kernel --remote git://some-git-server --head-refs official --all \
   --git git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+```
+
+During pushing, especially with fetching again after a long time, Gerrit (2.15.4
+or higher) will [throw errors because of lots of commits](https://gerrit-review.googlesource.com/Documentation/error-too-many-commits.html).
+At the time, the extra option `git-push:skip-validation` need be appended to the
+command line:
+
+```bash
+$ krep git-p -n kernel --remote git://some-git-server --head-refs official --all \
+  --git git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git \
+  --extra-option "git-push:skip-validation"
 ```
 
 [gerrit]: https://www.gerritcodereview.com
