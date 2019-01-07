@@ -25,4 +25,9 @@ Two `git` sub-commands support extra-options:
 - `git-push:skip-validation`
 
   It replaced the option `--skip-validation` to customize the comamnd to work
-  in some case for Gerrit, for example, too many commits in one push.
+  in some case for Gerrit, for example, too many commits in one push showed below.
+
+```bash
+To ssh://gerrit-server:29418/example
+ ! [remote rejected]     master -> master (too many commits)
+```
