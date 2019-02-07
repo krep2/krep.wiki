@@ -52,6 +52,11 @@ And all sub-commands within branch `krep` are:
 - `repo-mirror` for the [git-repo] project created with the command `repo init --mirror`
   - [Sub command: krep repo](https://github.com/cadappl/krep/wiki/User:-Sub-command:-krep-repo)
 
+Tips:
+
+- [Import projects to github.com](https://github.com/cadappl/krep/wiki/Import-to-github)
+
+------
 For developers, there're wiki pages to dig more into the code and designs. The
 page name has the prefix like `Developer`.
 
