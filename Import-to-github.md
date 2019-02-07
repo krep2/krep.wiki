@@ -1,7 +1,7 @@
 Even `krep` is designed to work with `gerrit` as the purpose, it supports to
 work with `github` either. Not like `gerrit` to work with `ssh` on port 29418,
 `github` can also support protocol `ssh` with
-(scp-like syntax)[https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols].
+[scp-like syntax](https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols).
 
 Because `krep` does handle too many adaptions to `gerrit`, it's not that easy
 for it to work with `github` directly. It's no problem to use `krep` as the
