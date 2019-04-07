@@ -4,8 +4,8 @@ work with `github` either. Not like `gerrit` to work with `ssh` on port 29418,
 [scp-like syntax](https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols).
 
 Because `krep` does handle too many adaptions to `gerrit`, it's not that easy
-for it to work with `github` directly. It's no problem to use `krep` as the
-example:
+for it to work with `github` directly. But it's still no problem to use `krep` as
+the example:
 
 ```
 krep git --remote ssh://git@github.com/cadappl/krep --all
@@ -24,3 +24,9 @@ without permissions. The fix can be to update `~/.gitconfig` with an
 
 The sub-commands `repo` and `repo-mirror` can be used in the similar way to
 import a `git-repo` project successfully.
+
+Meaningfully, `git-repo` project can also be supported by the tool. One more
+command option `--no-gerrit` needs to be added to the command to suppress the
+tool to query all included projects from the remote server, which is using
+*gerrit command*.
+
